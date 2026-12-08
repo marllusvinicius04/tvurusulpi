@@ -119,3 +119,22 @@ body.watching .feed-layout{display:grid;grid-template-columns:minmax(0, min(42vw
 @media(min-width:1450px){:root{--desktop-columns:6}}
 @media(min-width:1850px){:root{--desktop-columns:7;--desktop-gap:20px}}
 @media(min-width:1000px) and (max-width:1190px){body:not(.watching) #nav button{font-size:12px;padding:12px 7px}body:not(.watching) #nav button i.fa-solid{font-size:13px}header .brand{font-size:23px}header .brand img{width:34px;height:34px}header select{max-width:115px}}
+
+/* URUSUL — transições de navegação, sem alterar a geometria das telas */
+@keyframes uruPageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes uruFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes uruSheetUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes uruSheetDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes uruHeroIn{from{opacity:.35}to{opacity:1}}
+#app>.page,#app>.catalog-page{animation:uruPageIn .38s cubic-bezier(.22,.75,.25,1) both}
+#app>.hero,#app>.catalog-page .catalog-hero{animation:uruHeroIn .55s ease-out both}
+#app>.shelf,#app>.sponsor,#app>.category-rail,#app>.feed-layout{animation:uruFadeIn .35s ease-out both}
+#results>.explore-group,#results>.explore-row{animation:uruPageIn .28s ease-out both}
+.comment-overlay,.auth-overlay{animation:uruFadeIn .22s ease-out both}
+.comment-sheet{animation:uruSheetUp .35s cubic-bezier(.22,.75,.25,1) both!important}
+.auth-sheet{animation:uruSheetDown .35s cubic-bezier(.22,.75,.25,1) both!important}
+.tile,.catalog-card,.catalog-episode,.more-item,.category-card,button{transition:transform .2s ease,opacity .2s ease,background-color .2s ease,box-shadow .2s ease}
+@media(hover:hover) and (pointer:fine){.tile:hover,.catalog-card:hover{transform:translateY(-3px);filter:brightness(1.06)}.catalog-episode:hover,.more-item:hover{filter:brightness(.97)}}
+button:active,.tile:active,.catalog-card:active{scale:.98}
+.rail,.catalog-rail,.category-rail,.explore-row{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){#app>*,#app>.catalog-page .catalog-hero,#results>*,.comment-overlay,.auth-overlay,.comment-sheet,.auth-sheet{animation:none!important;transition:none!important}.rail,.catalog-rail,.category-rail,.explore-row{scroll-behavior:auto}.tile:hover,.catalog-card:hover{transform:none}button:active,.tile:active,.catalog-card:active{scale:1}}
