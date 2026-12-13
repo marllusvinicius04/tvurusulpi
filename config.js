@@ -1,0 +1,2 @@
+// Configuração provisória: futuramente alimentada pelo dashboard.
+const uruConfig={homeCover:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85',seriesCover:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85',whatsapp:'',videos:['https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4','https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4']};
